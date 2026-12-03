@@ -1,4 +1,4 @@
-.PHONY: help setup db-init db-create db-reset build quality test dev run scenario
+.PHONY: help setup db-init db-create db-reset build quality test dev stop restart run scenario
 
 SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
@@ -69,6 +69,18 @@ test: ## Jalankan seluruh pengujian PHPUnit (Unit & Feature)
 
 dev: ## Jalankan server Laravel & Vite secara paralel (composer run dev)
 	composer run dev
+
+stop: ## Matikan server Laravel, queue, pail, dan Vite lokal
+	@echo "Mematikan server Laravel & Vite..."
+	@-pkill -f "$(CURDIR)/artisan (serve|dev|queue:listen|pail)" 2>/dev/null || true
+	@-pkill -f "php artisan (serve|dev|queue:listen|pail)" 2>/dev/null || true
+	@-pkill -f "$(CURDIR)/node_modules/.bin/vite" 2>/dev/null || true
+	@-fuser -k 8000/tcp 5173/tcp 2>/dev/null || true
+	@echo "✅ Server lokal dihentikan."
+
+restart: ## Matikan lalu nyalakan ulang server Laravel & Vite
+	$(MAKE) stop
+	$(MAKE) dev
 
 run: ## Skenario sekali jalan: setup/migrate/build lalu jalankan server lokal
 	@test -f .env || cp .env.example .env
