@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.vue';
+@source '../**/*.ts';
+
+@custom-variant dark {
+    &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+        @slot;
+    }
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:has(> head > meta[name="color-scheme"][content="light dark"]) *) {
+            @slot;
+        }
+    }
+}
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+    color-scheme: light dark;
+    --surface-page: light-dark(#f8fafc, #070b14);
+    --surface-card: light-dark(#ffffff, #0f172a);
+    --surface-elevated: light-dark(#f1f5f9, #1e293b);
+    --text-primary: light-dark(#0f172a, #f8fafc);
+    --text-muted: light-dark(#475569, #94a3b8);
+    --border-subtle: light-dark(#e2e8f0, #1e293b);
+    --accent-brand: light-dark(#4f46e5, #6366f1);
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+    }
+
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+    }
+
+    accent-color: var(--accent-brand);
+}
+
+html {
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+}
+
+dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(2 6 23 / 0.65);
+    backdrop-filter: blur(4px);
+}
